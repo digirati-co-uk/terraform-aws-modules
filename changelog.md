@@ -338,3 +338,12 @@ On first boot the host generates an `ed25519` host key and stores it in SSM Para
 ## 3.53 2026-11-12
 
 `load-balancing/target`, `ecs/web_ec2` and `ecs/web_fargate` gain `path_patterns_regex` var to match listener rule paths with regex (`path_pattern.regex_values`). Mutually exclusive with `path_patterns`; setting both is an error.
+
+## 3.54 2026-12-01
+
+`ecs/ec2_capacity_provider` and `ecs/ec2_capacity_provider_abs`:
+* gain `managed_draining` var (default `"DISABLED"`). `"ENABLED"` has ECS drain tasks from an instance before the ASG terminates it (scale-in, AZ rebalance, instance refresh).
+* `managed_termination_protection = "ENABLED"` now also sets `protect_from_scale_in` on the ASG, which ECS requires. Previously `"ENABLED"` would be rejected by AWS.
+
+> [!NOTE]
+> `protect_from_scale_in` only applies to instances launched after the change. Existing instances need scale-in protection set manually, or replacing, before they are protected.

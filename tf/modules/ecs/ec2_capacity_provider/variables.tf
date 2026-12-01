@@ -80,10 +80,17 @@ variable "additional_user_data" {
 }
 
 variable "managed_termination_protection" {
-  type    = string
-  default = "DISABLED"
+  description = "ENABLED to stop the ASG scaling in instances running non-daemon tasks. Also sets protect_from_scale_in on the ASG"
+  type        = string
+  default     = "DISABLED"
 }
 
 variable "key_name" {
   description = "EC2 key pair name to use"
+}
+
+variable "managed_draining" {
+  description = "ENABLED to have ECS drain tasks from instances before the ASG terminates them (scale-in, AZ rebalance, instance refresh)"
+  type        = string
+  default     = "DISABLED"
 }

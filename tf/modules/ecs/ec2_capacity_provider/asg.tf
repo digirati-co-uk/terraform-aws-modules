@@ -5,6 +5,7 @@ resource "aws_autoscaling_group" "asg" {
   vpc_zone_identifier = var.subnets
 
   min_size                  = var.min_instances
+  protect_from_scale_in     = var.managed_termination_protection == "ENABLED" # required by ECS for managed termination protection
   health_check_type         = "EC2"
   health_check_grace_period = 180
 

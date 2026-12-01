@@ -4,6 +4,7 @@ resource "aws_ecs_capacity_provider" "capacity_provider" {
   auto_scaling_group_provider {
     auto_scaling_group_arn         = aws_autoscaling_group.asg.arn
     managed_termination_protection = var.managed_termination_protection
+    managed_draining               = var.managed_draining
 
     managed_scaling {
       status                    = "ENABLED"
