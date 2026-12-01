@@ -94,3 +94,9 @@ variable "managed_draining" {
   type        = string
   default     = "DISABLED"
 }
+
+variable "suspended_processes" {
+  description = "ASG processes to suspend, e.g. [\"AZRebalance\"]"
+  type        = list(string)
+  default     = []
+}
