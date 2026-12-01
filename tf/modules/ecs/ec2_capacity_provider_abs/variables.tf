@@ -86,6 +86,11 @@ variable "managed_termination_protection" {
   description = "ENABLED to stop the ASG scaling in instances running non-daemon tasks. Also sets protect_from_scale_in on the ASG"
   type        = string
   default     = "DISABLED"
+
+  validation {
+    condition     = contains(["ENABLED", "DISABLED"], var.managed_termination_protection)
+    error_message = "managed_termination_protection must be 'ENABLED' or 'DISABLED'"
+  }
 }
 
 variable "key_name" {
@@ -93,9 +98,14 @@ variable "key_name" {
 }
 
 variable "managed_draining" {
-  description = "ENABLED to have ECS drain tasks from instances before the ASG terminates them (scale-in, AZ rebalance, instance refresh)"
+  description = "ENABLED to have ECS drain tasks from instances before the ASG terminates them (e.g. instance refresh, health check replacement, spot interruption)"
   type        = string
   default     = "DISABLED"
+
+  validation {
+    condition     = contains(["ENABLED", "DISABLED"], var.managed_draining)
+    error_message = "managed_draining must be 'ENABLED' or 'DISABLED'"
+  }
 }
 
 variable "suspended_processes" {
