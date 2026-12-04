@@ -4,6 +4,11 @@ resource "aws_appautoscaling_target" "service_scale_target" {
   scalable_dimension = "ecs:service:DesiredCount"
   min_capacity       = var.scale_out_min
   max_capacity       = var.scale_out_max
+
+  lifecycle {
+    # managed by scheduled actions (or manual overrides)
+    ignore_changes = [min_capacity, max_capacity]
+  }
 }
 
 resource "aws_appautoscaling_scheduled_action" "scale_out" {
