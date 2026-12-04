@@ -71,6 +71,13 @@ resource "aws_ecs_service" "service" {
   depends_on = [
     aws_iam_role_policy.service
   ]
+
+  lifecycle {
+    # managed by scaling policy
+    ignore_changes = [
+      desired_count
+    ]
+  }
 }
 
 ###################

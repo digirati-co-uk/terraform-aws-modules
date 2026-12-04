@@ -348,3 +348,12 @@ On first boot the host generates an `ed25519` host key and stores it in SSM Para
 
 > [!NOTE]
 > `protect_from_scale_in` only applies to instances launched after the change. Existing instances need scale-in protection set manually, or replacing, before they are protected.
+
+## 3.55 2026-12-04
+
+`ecs/autoscaling/scheduled` ignores changes to `min_capacity` and `max_capacity` on `aws_appautoscaling_target`. These are set by the scheduled actions (or manually), so previously a plan showed drift whenever the service wasn't in its scaled-out state, and an apply would scale the service back out.
+
+`services/base/web` ignores changes to `desired_count` on the ECS service, matching `ecs/web_ec2` and `ecs/web_fargate`.
+
+> [!NOTE]
+> Changing `scale_out_min`/`scale_out_max` no longer updates the scalable target on apply; the new values take effect at the next scheduled scale-out.
