@@ -219,3 +219,9 @@ variable "additional_target_group_arns" {
   type        = list(string)
   default     = []
 }
+
+variable "tags" {
+  description = "Optional tags to apply to the ECS service. Merged with, and override, provider default_tags"
+  type        = map(string)
+  default     = {}
+}

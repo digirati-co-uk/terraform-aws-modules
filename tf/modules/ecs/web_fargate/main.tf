@@ -35,6 +35,7 @@ resource "aws_ecs_service" "service" {
   desired_count   = var.desired_count
 
   propagate_tags = var.propagate_tags
+  tags           = var.tags
 
   health_check_grace_period_seconds = var.health_check_grace_period_seconds
 
