@@ -349,7 +349,9 @@ On first boot the host generates an `ed25519` host key and stores it in SSM Para
 > [!NOTE]
 > `protect_from_scale_in` only applies to instances launched after the change. Existing instances need scale-in protection set manually, or replacing, before they are protected.
 
-## 3.55 2026-12-04
+## 3.55 2026-12-11
+
+`ecs/task_definition`, `ecs/web_ec2` and `ecs/web_fargate` gain `tags` var (default `{}`), applied to the task definition and ECS service respectively. Tags are merged with provider `default_tags`, a matching key here overrides the default. E.g. to set a per-service `github.com/project-slug` tag when most resources get it from `default_tags`.
 
 `ecs/autoscaling/scheduled` ignores changes to `min_capacity` and `max_capacity` on `aws_appautoscaling_target`. These are set by the scheduled actions (or manually), so previously a plan showed drift whenever the service wasn't in its scaled-out state, and an apply would scale the service back out.
 

@@ -62,3 +62,9 @@ variable "assume_role_override_policy_documents" {
   type        = list(string)
   default     = null
 }
+
+variable "tags" {
+  description = "Optional tags to apply to the task definition. Merged with, and override, provider default_tags"
+  type        = map(string)
+  default     = {}
+}
